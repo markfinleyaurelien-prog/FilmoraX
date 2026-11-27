@@ -1,1 +1,89 @@
-
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineVault — Your World of Movies</title>
+<style>
+:root{--bg:#09090d;--panel:#14141c;--panel2:#1c1c27;--red:#e50914;--text:#f7f7fb;--muted:#a8a8b8;--line:#2b2b38}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#241018 0,#09090d 48%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(16px,5vw,64px);border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#09090de8;backdrop-filter:blur(12px);z-index:3}
+.logo{font-weight:900;font-size:24px;letter-spacing:.5px}.logo span{color:var(--red)}
+select,button,input{font:inherit}select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+main{max-width:1100px;margin:auto;padding:42px 18px 70px}
+.hero{padding:42px 0 28px}.eyebrow{color:#ff646b;font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(36px,7vw,68px);line-height:1.02;margin:12px 0 16px;max-width:760px}
+.hero p{color:var(--muted);max-width:650px;font-size:18px}
+.btn{display:inline-block;background:var(--red);color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:750;text-decoration:none;cursor:pointer}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
+section{margin-top:38px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+h2{font-size:26px;margin:0 0 14px}.muted{color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,var(--panel),#101016);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card.featured{border-color:#a52a32;box-shadow:0 0 28px #e5091415}
+.plan-name{font-size:14px;color:var(--muted);font-weight:700}.price{font-size:34px;font-weight:900;margin:10px 0 0}.price small{font-size:14px;color:var(--muted);font-weight:500}
+.usd{color:#ff8b91;font-weight:700;margin:3px 0 14px}.card ul{padding-left:20px;color:var(--muted);min-height:72px}
+.payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.field{margin:13px 0}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input,textarea{width:100%;background:#0b0b11;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:88px;resize:vertical}
+.copyrow{display:flex;gap:8px;align-items:center}.copyrow input{min-width:0}
+.note{background:#241b0e;border:1px solid #624a20;color:#f3d7a1;border-radius:12px;padding:14px;font-size:14px}
+.status{border-radius:12px;background:#171722;border:1px solid var(--line);padding:14px;margin-top:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:28px 18px;border-top:1px solid var(--line);font-size:13px}
+.hidden{display:none}
+@media(max-width:600px){header{padding:14px 16px}.logo{font-size:20px}.hero{padding-top:24px}}
+</style>
+</head>
+<body>
+<header><div class="logo">CINE<span>VAULT</span></div>
+<select id="language" aria-label="Language"><option value="fr">Français</option><option value="en">English</option></select></header>
+<main>
+<div class="hero">
+<div class="eyebrow" data-fr="Le cinéma, partout avec vous" data-en="Movies, wherever you are">Le cinéma, partout avec vous</div>
+<h1 data-fr="Votre monde de films." data-en="Your world of movies.">Votre monde de films.</h1>
+<p data-fr="Découvrez votre prochain film préféré. Choisissez un abonnement et soumettez votre preuve de paiement pour vérification." data-en="Discover your next favorite movie. Choose a subscription and submit your payment proof for review.">Découvrez votre prochain film préféré. Choisissez un abonnement et soumettez votre preuve de paiement pour vérification.</p>
+<a class="btn" href="#plans" data-fr="Voir les abonnements" data-en="View subscriptions">Voir les abonnements</a>
+</div>
+<section id="plans">
+<div class="section-head"><h2 data-fr="Choisissez votre abonnement" data-en="Choose your subscription">Choisissez votre abonnement</h2><span class="muted" data-fr="Accès après validation du paiement" data-en="Access after payment approval">Accès après validation du paiement</span></div>
+<div class="plans">
+<div class="card"><div class="plan-name" data-fr="Mensuel" data-en="Monthly">Mensuel</div><div class="price">2 000 HTG</div><div class="usd">≈ 15.24 USDT</div><ul><li data-fr="Abonnement de 1 mois" data-en="1-month subscription">Abonnement de 1 mois</li><li data-fr="Activation après vérification" data-en="Activated after verification">Activation après vérification</li></ul><button class="btn" onclick="choosePlan('monthly')" data-fr="Choisir mensuel" data-en="Choose monthly">Choisir mensuel</button></div>
+<div class="card featured"><div class="plan-name" data-fr="Annuel — meilleur prix" data-en="Yearly — best value">Annuel — meilleur prix</div><div class="price">5 000 HTG</div><div class="usd">≈ 38.11 USDT</div><ul><li data-fr="Abonnement de 12 mois" data-en="12-month subscription">Abonnement de 12 mois</li><li data-fr="Activation après vérification" data-en="Activated after verification">Activation après vérification</li></ul><button class="btn" onclick="choosePlan('yearly')" data-fr="Choisir annuel" data-en="Choose yearly">Choisir annuel</button></div>
+</div>
+<p class="muted" style="font-size:13px" data-fr="Les montants USDT sont des estimations basées sur un taux indicatif de 1 USD ≈ 131.2 HTG. Le taux peut changer et les frais réseau sont à la charge de l'expéditeur." data-en="USDT amounts are estimates using an indicative rate of 1 USD ≈ 131.2 HTG. Rates may change and network fees are paid by the sender.">Les montants USDT sont des estimations basées sur un taux indicatif de 1 USD ≈ 131.2 HTG. Le taux peut changer et les frais réseau sont à la charge de l'expéditeur.</p>
+</section>
+<section id="payment">
+<h2 data-fr="Paiement et confirmation" data-en="Payment and confirmation">Paiement et confirmation</h2>
+<div class="note" data-fr="Important : après avoir payé, envoyez votre référence de transaction et votre preuve. Votre abonnement reste « en attente » jusqu'à ce que l'administrateur vérifie que le paiement est bien reçu." data-en="Important: after paying, send your transaction reference and proof. Your subscription stays pending until the administrator confirms the payment was received.">Important : après avoir payé, envoyez votre référence de transaction et votre preuve. Votre abonnement reste « en attente » jusqu'à ce que l'administrateur vérifie que le paiement est bien reçu.</div>
+<div class="payment-grid" style="margin-top:16px">
+<div class="card"><h3>Natcash</h3><p class="muted" data-fr="Nom du bénéficiaire" data-en="Recipient name">Nom du bénéficiaire</p><strong>Aurelien Mark Finley</strong><p class="muted" data-fr="Numéro Natcash" data-en="Natcash number">Numéro Natcash</p><div class="copyrow"><input id="natcash" value="+509 42 30 94 08" readonly><button class="btn secondary" onclick="copyField('natcash')" data-fr="Copier" data-en="Copy">Copier</button></div></div>
+<div class="card"><h3>USDT — BEP20</h3><p class="muted" data-fr="Adresse de réception" data-en="Receiving address">Adresse de réception</p><div class="copyrow"><input id="wallet" value="0x1836554D7Fc1a272Be9ff351949E51478C2b0b65" readonly><button class="btn secondary" onclick="copyField('wallet')" data-fr="Copier" data-en="Copy">Copier</button></div><p class="muted" style="font-size:13px" data-fr="Sélectionnez uniquement le réseau BNB Smart Chain (BEP20). Un mauvais réseau peut entraîner la perte des fonds." data-en="Select only the BNB Smart Chain (BEP20) network. Using the wrong network may cause loss of funds.">Sélectionnez uniquement le réseau BNB Smart Chain (BEP20). Un mauvais réseau peut entraîner la perte des fonds.</p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3 data-fr="Soumettre la preuve de paiement" data-en="Submit payment proof">Soumettre la preuve de paiement</h3>
+<form id="proofForm">
+<div class="field"><label for="customer" data-fr="Votre nom" data-en="Your name">Votre nom</label><input id="customer" required placeholder="Nom complet"></div>
+<div class="field"><label for="plan" data-fr="Abonnement choisi" data-en="Selected subscription">Abonnement choisi</label><select id="plan" required><option value="" data-fr="Sélectionnez..." data-en="Choose...">Sélectionnez...</option><option value="Mensuel — 2 000 HTG / ≈15.24 USDT">Mensuel — 2 000 HTG / ≈15.24 USDT</option><option value="Annuel — 5 000 HTG / ≈38.11 USDT">Annuel — 5 000 HTG / ≈38.11 USDT</option></select></div>
+<div class="field"><label for="method" data-fr="Méthode de paiement" data-en="Payment method">Méthode de paiement</label><select id="method" required><option value="Natcash">Natcash</option><option value="USDT BEP20">USDT BEP20</option></select></div>
+<div class="field"><label for="transaction" data-fr="Référence / ID de transaction" data-en="Transaction reference / ID">Référence / ID de transaction</label><input id="transaction" required placeholder="Transaction ID"></div>
+<div class="field"><label for="amount" data-fr="Montant payé" data-en="Amount paid">Montant payé</label><input id="amount" required placeholder="Ex. 2000 HTG ou 15.24 USDT"></div>
+<div class="field"><label for="details" data-fr="Détails supplémentaires (facultatif)" data-en="Additional details (optional)">Détails supplémentaires (facultatif)</label><textarea id="details" placeholder="..."></textarea></div>
+<button class="btn" type="submit" data-fr="Envoyer la demande par WhatsApp" data-en="Send request via WhatsApp">Envoyer la demande par WhatsApp</button>
+<p class="muted" style="font-size:13px" data-fr="Ce formulaire ouvre WhatsApp avec vos informations. Il ne vérifie pas le paiement et n'active pas automatiquement l'abonnement." data-en="This form opens WhatsApp with your details. It does not verify payment or automatically activate your subscription.">Ce formulaire ouvre WhatsApp avec vos informations. Il ne vérifie pas le paiement et n'active pas automatiquement l'abonnement.</p>
+<div id="status" class="status hidden" role="status"></div>
+</form>
+</div>
+</section>
+<section><h2 data-fr="Accès aux films" data-en="Movie access">Accès aux films</h2><p class="muted" data-fr="Les films et les téléchargements seront disponibles ici après validation de l'abonnement. Le catalogue n'est pas encore connecté." data-en="Movies and downloads will be available here after subscription approval. The catalog is not connected yet.">Les films et les téléchargements seront disponibles ici après validation de l'abonnement. Le catalogue n'est pas encore connecté.</p></section>
+</main>
+<footer>© CineVault · <span data-fr="Votre monde de films" data-en="Your world of movies">Votre monde de films</span><br><span data-fr="Les contenus proposés doivent être distribués avec les droits nécessaires." data-en="All content must be distributed with the appropriate rights.">Les contenus proposés doivent être distribués avec les droits nécessaires.</span></footer>
+<script>
+const language=document.getElementById('language');
+language.addEventListener('change',()=>{const lang=language.value;document.documentElement.lang=lang;document.querySelectorAll('[data-fr][data-en]').forEach(el=>{el.textContent=el.dataset[lang]})});
+function choosePlan(plan){document.getElementById('plan').selectedIndex=plan==='monthly'?1:2;document.getElementById('payment').scrollIntoView({behavior:'smooth'})}
+function copyField(id){const el=document.getElementById(id);el.select();el.setSelectionRange(0,99999);if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(()=>alert('Copié / Copied')).catch(()=>document.execCommand('copy'))}else{document.execCommand('copy');alert('Copié / Copied')}}
+document.getElementById('proofForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('customer').value.trim(),plan=document.getElementById('plan').value,method=document.getElementById('method').value,tx=document.getElementById('transaction').value.trim(),amount=document.getElementById('amount').value.trim(),details=document.getElementById('details').value.trim();const msg=`Bonjour, je demande la vérification de mon paiement CineVault.%0ANom: ${encodeURIComponent(name)}%0AAbonnement: ${encodeURIComponent(plan)}%0AMéthode: ${encodeURIComponent(method)}%0AMontant: ${encodeURIComponent(amount)}%0ARéférence: ${encodeURIComponent(tx)}%0ADétails: ${encodeURIComponent(details)}%0AStatut demandé: EN ATTENTE DE VÉRIFICATION`;const box=document.getElementById('status');box.classList.remove('hidden');box.textContent=language.value==='fr'?'La demande va s’ouvrir dans WhatsApp. Votre abonnement n’est pas encore activé.':'Your request will open in WhatsApp. Your subscription is not active yet.';window.open('https://wa.me/50942309408?text='+msg,'_blank')});
+</script>
+</body>
+</html>
